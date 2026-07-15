@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Prediction Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🏦 Smart Lender</h1>
+
+    <h2>Prediction Result</h2>
+
+    {% if "Approved" in prediction %}
+
+        <div class="approved">
+            ✅ Congratulations!<br><br>
+            <strong>{{ prediction }}</strong>
+        </div>
+
+    {% else %}
+
+        <div class="rejected">
+            ❌ Sorry!<br><br>
+            <strong>{{ prediction }}</strong>
+        </div>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/">
+        <button>Predict Another Loan</button>
+    </a>
+
+</div>
+
+</body>
+</html>
